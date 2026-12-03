@@ -36,6 +36,8 @@ def validate(line):
     """Check the line against the gate: 1-160 chars, <=25 words."""
     if not line.strip():
         raise ValueError("line must not be only whitespace")
+    if line != line.strip():
+        raise ValueError("line must not start or end with whitespace")
     if "\n" in line or "\r" in line:
         raise ValueError("line must be a single line, no line breaks")
     if len(line) > MAX_CHARS:
